@@ -9,7 +9,6 @@ class RedisClient {
     if (!RedisClient.instance) {
       RedisClient.instance = new Redis(process.env.REDIS_URL || "redis://localhost:6379", {
         maxRetriesPerRequest: 3,
-        retryDelayOnFailover: 1000,
         lazyConnect: true,
       });
 
