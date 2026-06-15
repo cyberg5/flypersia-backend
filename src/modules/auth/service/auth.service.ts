@@ -42,7 +42,7 @@ export class AuthService {
     const token = jwt.sign(
       { userId: user.id },
       process.env.JWT_SECRET || "secret",
-      { expiresIn: process.env.JWT_EXPIRATION || "7d" }
+      { expiresIn: (process.env.JWT_EXPIRATION || "7d") as jwt.SignOptions["expiresIn"] }
     );
 
     return {
@@ -62,7 +62,7 @@ export class AuthService {
     const token = jwt.sign(
       { userId: user.id },
       process.env.JWT_SECRET || "secret",
-      { expiresIn: process.env.JWT_EXPIRATION || "7d" }
+      { expiresIn: (process.env.JWT_EXPIRATION || "7d") as jwt.SignOptions["expiresIn"] }
     );
 
     return {
