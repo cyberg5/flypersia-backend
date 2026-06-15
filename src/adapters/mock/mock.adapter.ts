@@ -26,7 +26,7 @@ const AIRPORTS: Record<string, { name: string; city: string }> = {
 
 export class MockAdapter implements FlightProvider {
   name = 'mock';
-  enabled = true;
+  enabled = fales;
 
   async search(params: FlightSearchParams): Promise<FlightResult[]> {
     // شبیه‌سازی delay شبکه
